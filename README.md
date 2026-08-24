@@ -44,8 +44,8 @@
 
 1. Склонируйте репозиторий:
    ```bash
-   git clone [https://github.com/ВАШ_USERNAME/Interactive_Site.git](https://github.com/ВАШ_USERNAME/Interactive_Site.git)
-   cd Interactive_Site
+   git clone [https://github.com/Riru888/interactive-learning-platform.git](https://github.com/Riru888/interactive-learning-platform.git)
+   cd interactive-learning-platform
 
 2. Установите зависимости:
 npm install
