@@ -1,0 +1,19 @@
+# Зависимости и сборка
+node_modules/
+npm-debug.log*
+
+# База данных
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+
+# Загружаемые пользователями файлы
+uploads/*
+!uploads/.gitkeep
+
+# Системные и IDE файлы
+.DS_Store
+.vscode/
+.idea/
+.env

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Панель преподавателя</title>
+  <link rel="stylesheet" href="index_admin_home.css">
+</head>
+<body>
+
+  <div class="app-layout">
+
+    <!-- 1. Мобильная кнопка вызова меню -->
+    <button id="sidebar-toggle" class="mobile-nav-toggle" aria-label="Открыть меню">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- 2. Затемнение фонового контента -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- 3. Боковое меню -->
+    <aside class="sidebar">
+      <div class="logo">
+        <h2>Интерактиынй Тренажер</h2>
+        <span class="role">Панель преподавателя</span>
+      </div>
+      <nav class="nav-menu">
+        <button id="nav-stats" class="nav-btn active">📊 Результаты студентов</button>
+        <button id="nav-quizzes" class="nav-btn">📝 Мои тесты</button>
+        <button id="nav-kb" class="nav-btn">📚 База знаний</button>
+        <button id="nav-create" class="nav-btn primary">+ Создать тест</button>
+      </nav>
+    </aside>
+
+    <!-- 4. Основной контент -->
+    <main class="main-content">
+
+      <!-- Раздел 1: Результаты студентов -->
+      <section id="section-stats" class="dashboard-section">
+        <header class="section-header">
+          <h1>Результаты тестирования</h1>
+          <p>Статистика прохождения тестов студентами</p>
+        </header>
+
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Студент</th>
+                <th>Тест</th>
+                <th>Дата</th>
+                <th>Баллы</th>
+                <th>Успешность</th>
+                <th>Статус</th>
+              </tr>
+            </thead>
+            <tbody id="students-table-body">
+              <!-- Заполняется через JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Раздел 2: Список тестов -->
+      <section id="section-quizzes" class="dashboard-section hidden">
+        <header class="section-header">
+          <h1>Управление тестами</h1>
+          <p>Список всех доступных тестов в системе</p>
+        </header>
+
+        <div id="quizzes-grid" class="quizzes-grid">
+          <!-- Карточки тестов генерируются через JS -->
+        </div>
+      </section>
+
+      <!-- Раздел 3: База знаний -->
+      <section id="section-kb" class="dashboard-section hidden">
+        <header class="section-header">
+          <h1>База знаний и учебные материалы</h1>
+          <p>Загружайте документы, методички и видеолекции для студентов</p>
+        </header>
+
+        <div class="form-card" style="margin-bottom: 32px;">
+          <h3>+ Добавить учебный материал</h3>
+          <form id="add-kb-item-form" style="display: flex; flex-direction: column; gap: 16px; margin-top: 16px;">
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="kb-title">Название материала</label>
+                <input type="text" id="kb-title" placeholder="Например: Лекция 1. Введение в дисциплину" required>
+              </div>
+              <div class="form-group">
+                <label for="kb-type">Тип материала</label>
+                <select id="kb-type" required>
+                  <option value="document">📄 Документ / Методичка (PDF, DOCX)</option>
+                  <option value="video">🎥 Видеоматериал / Лекция</option>
+                  <option value="archive">📦 Архив / Доп. материалы (ZIP, RAR)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="kb-desc">Краткое описание</label>
+              <textarea id="kb-desc" rows="2" placeholder="О чем данный материал, для какого модуля предназначен..."></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" id="kb-file-input-group">
+                <label for="kb-file">Выберите файл для скачивания</label>
+                <input type="file" id="kb-file">
+              </div>
+              <div class="form-group" id="kb-url-input-group">
+                <label for="kb-url">Ссылка на видео / внешний ресурс</label>
+                <input type="url" id="kb-url" placeholder="https://...">
+              </div>
+            </div>
+
+            <button type="submit" class="btn primary" style="align-self: flex-start;">Опубликовать материал</button>
+          </form>
+        </div>
+
+        <div class="kb-materials-header" style="margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
+          <h2>Опубликованные материалы</h2>
+          <div class="filter-group" style="display: flex; gap: 8px;">
+            <button class="btn secondary filter-btn active" data-filter="all">Все</button>
+            <button class="btn secondary filter-btn" data-filter="document">Документы</button>
+            <button class="btn secondary filter-btn" data-filter="video">Видео</button>
+          </div>
+        </div>
+
+        <div id="kb-materials-list" class="materials-grid">
+          <!-- Сюда динамически рендерятся карточки -->
+        </div>
+      </section>
+      
+      <!-- Раздел 4: Конструктор тестов -->
+      <section id="section-create" class="dashboard-section hidden">
+        <header class="section-header">
+          <h1 id="builder-form-title">Конструктор нового теста</h1>
+          <p>Заполните параметры теста и добавьте вопросы</p>
+        </header>
+
+        <form id="create-quiz-form" class="quiz-builder-form">
+          <div class="form-card">
+            <h3>Общие настройки</h3>
+            <div class="form-group">
+              <label for="quiz-title">Название теста</label>
+              <input type="text" id="quiz-title" placeholder="Например: Социальная педагогика — Модуль 1" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="quiz-time">Лимит времени (минут)</label>
+                <input type="number" id="quiz-time" value="30" min="1" max="180" required>
+              </div>
+              <div class="form-group">
+                <label for="quiz-count">Количество вопросов</label>
+                <input type="number" id="quiz-count" value="30" min="1" required>
+              </div>
+            </div>
+          </div>
+
+          <div id="questions-builder-list">
+            <!-- Блоки вопросов -->
+          </div>
+
+          <div class="builder-actions">
+            <button type="button" id="add-question-btn" class="btn secondary">+ Добавить вопрос</button>
+            <button type="submit" class="btn primary">Сохранить тест</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Раздел 5: Плеер прохождения теста -->
+      <section id="section-quiz-runner" class="dashboard-section hidden">
+        <header class="section-header" style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <h1 id="runner-quiz-title">Прохождение теста</h1>
+            <p id="runner-quiz-timer" style="color: #ef4444; font-weight: bold;"></p>
+          </div>
+          <button type="button" class="btn secondary" onclick="switchTab(navQuizzes, secQuizzes)">← Назад к тестам</button>
+        </header>
+
+        <div id="runner-questions-container" class="form-card">
+          <!-- Вопросы будут рендериться здесь -->
+        </div>
+
+        <div style="margin-top: 24px;">
+          <button type="button" id="submit-quiz-btn" class="btn primary" style="font-size: 1.1rem; padding: 12px 24px;">Завершить тест</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="mobile-nav.js"></script>
+  <script src="api.js"></script>
+  <script src="index_admin_home.js"></script>
+</body>
+</html>
